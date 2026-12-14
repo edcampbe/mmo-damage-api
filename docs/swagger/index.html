@@ -11,11 +11,15 @@ const schema={type:"object",required:Object.keys(example),properties:Object.from
 const json=s=>({"application/json":{schema:s}});
 const spec={openapi:"3.0.3",info:{title:"MMO Damage API",version:"0.1.0",description:"Interactive browser demo · BDO v1. Try it out runs locally. GitHub Pages does not accept POST requests. Generated curl commands target your local FastAPI server."},
 servers:[{url:"http://127.0.0.1:8000"}],paths:{"/api/api/v1/damage":{post:{summary:"Calculate damage",requestBody:{required:true,content:json(schema)},responses:{200:{description:"Calculated damage",content:json({type:"object",properties:{final_damage:{type:"number",example:89.11}}})},422:{description:"Invalid stats"}}}}}};
-SwaggerUIBundle({dom_id:"#swagger-ui",spec,validatorUrl:null,plugins:[()=>({fn:{fetch:async req=>{
-let status=200,obj;
-try{obj=calculateDamage(typeof req.body==="string"?JSON.parse(req.body):req.body)}
-catch(e){status=422;obj={detail:e.message}}
-const text=JSON.stringify(obj);
-return {url:req.url,ok:status===200,status,statusText:status===200?"OK":"Unprocessable Entity",headers:{"content-type":"application/json"},text,data:text,body:obj,obj};
-}}})]});
+SwaggerUIBundle({dom_id:"#swagger-ui",spec,validatorUrl:null,requestInterceptor(request) {
+  request.userFetch = async (url, req) => {
+    try {
+      const stats = JSON.parse(req.body);
+      return Response.json(calculateDamage(stats));
+    } catch (error) {
+      return Response.json({detail:error.message}, {status:422});
+    }
+  };
+  return request;
+}});
 </script></html>
