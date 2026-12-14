@@ -1,0 +1,570 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MMO Damage API",
+    "description": "Expected damage using BDO v1 and uncapped v2 PvP rules.",
+    "version": "0.2.0"
+  },
+  "paths": {
+    "/api/v1/damage": {
+      "post": {
+        "summary": "Damage Endpoint",
+        "operationId": "damage_endpoint_api_v1_damage_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DamageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DamageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/pvp": {
+      "post": {
+        "tags": [
+          "PvP"
+        ],
+        "summary": "Estimate",
+        "description": "Calculate one attack direction. Use a single 100%, 1 hit, 100% row for base damage.",
+        "operationId": "estimate_api_v2_pvp_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Duel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estimate"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Attacker": {
+        "properties": {
+          "spec": {
+            "$ref": "#/components/schemas/Spec"
+          },
+          "main_ap": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Main Ap"
+          },
+          "awakening_ap": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Awakening Ap"
+          },
+          "gray_main_ap": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Gray Main Ap"
+          },
+          "gray_awakening_ap": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Gray Awakening Ap"
+          },
+          "accuracy": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Accuracy"
+          },
+          "crit_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Crit Pct",
+            "default": 0
+          },
+          "extra_crit_pct": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Extra Crit Pct",
+            "default": 0
+          },
+          "extra_back_pct": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Extra Back Pct",
+            "default": 0
+          },
+          "extra_down_pct": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Extra Down Pct",
+            "default": 0
+          },
+          "extra_air_pct": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Extra Air Pct",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "spec",
+          "main_ap",
+          "awakening_ap",
+          "gray_main_ap",
+          "gray_awakening_ap",
+          "accuracy"
+        ],
+        "title": "Attacker"
+      },
+      "DamageRequest": {
+        "properties": {
+          "attack_power": {
+            "type": "number",
+            "title": "Attack Power"
+          },
+          "accuracy": {
+            "type": "number",
+            "title": "Accuracy"
+          },
+          "target_dp": {
+            "type": "number",
+            "title": "Target Dp"
+          },
+          "target_evasion": {
+            "type": "number",
+            "title": "Target Evasion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attack_power",
+          "accuracy",
+          "target_dp",
+          "target_evasion"
+        ],
+        "title": "DamageRequest"
+      },
+      "DamageResponse": {
+        "properties": {
+          "final_damage": {
+            "type": "number",
+            "title": "Final Damage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "final_damage"
+        ],
+        "title": "DamageResponse"
+      },
+      "Defender": {
+        "properties": {
+          "spec": {
+            "$ref": "#/components/schemas/Spec"
+          },
+          "dr": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Dr"
+          },
+          "evasion": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Evasion"
+          },
+          "dr_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Dr Pct",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "spec",
+          "dr",
+          "evasion"
+        ],
+        "title": "Defender"
+      },
+      "Duel": {
+        "properties": {
+          "attacker": {
+            "$ref": "#/components/schemas/Attacker"
+          },
+          "defender": {
+            "$ref": "#/components/schemas/Defender"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "mainhand",
+              "succession",
+              "awakening",
+              "ascension"
+            ],
+            "title": "Mode"
+          },
+          "skill_crit_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Skill Crit Pct",
+            "default": 0
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/SkillRow"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Rows"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attacker",
+          "defender",
+          "mode",
+          "rows"
+        ],
+        "title": "Duel"
+      },
+      "Estimate": {
+        "properties": {
+          "effective_ap": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Effective Ap"
+          },
+          "hit_pct": {
+            "type": "number",
+            "title": "Hit Pct"
+          },
+          "crit_pct": {
+            "type": "number",
+            "title": "Crit Pct"
+          },
+          "class_multiplier": {
+            "type": "number",
+            "title": "Class Multiplier"
+          },
+          "advantage": {
+            "type": "boolean",
+            "title": "Advantage"
+          },
+          "states": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StateDamage"
+            },
+            "type": "object",
+            "title": "States"
+          }
+        },
+        "type": "object",
+        "required": [
+          "effective_ap",
+          "hit_pct",
+          "crit_pct",
+          "class_multiplier",
+          "advantage",
+          "states"
+        ],
+        "title": "Estimate"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "SkillRow": {
+        "properties": {
+          "damage_pct": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Damage Pct"
+          },
+          "hits": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Hits"
+          },
+          "pvp_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Pvp Pct"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "damage_pct",
+          "hits",
+          "pvp_pct"
+        ],
+        "title": "SkillRow"
+      },
+      "Spec": {
+        "type": "string",
+        "enum": [
+          "warrior:succession",
+          "warrior:awakening",
+          "ranger:succession",
+          "ranger:awakening",
+          "sorceress:succession",
+          "sorceress:awakening",
+          "tamer:succession",
+          "tamer:awakening",
+          "wizard:succession",
+          "wizard:awakening",
+          "lahn:succession",
+          "lahn:awakening",
+          "hashashin:succession",
+          "hashashin:awakening",
+          "sage:succession",
+          "sage:awakening",
+          "berserker:succession",
+          "berserker:awakening",
+          "nova:succession",
+          "nova:awakening",
+          "musa:succession",
+          "musa:awakening",
+          "maehwa:succession",
+          "maehwa:awakening",
+          "ninja:succession",
+          "ninja:awakening",
+          "kunoichi:succession",
+          "kunoichi:awakening",
+          "valkyrie:succession",
+          "valkyrie:awakening",
+          "witch:succession",
+          "witch:awakening",
+          "mystic:succession",
+          "mystic:awakening",
+          "striker:succession",
+          "striker:awakening",
+          "dark-knight:succession",
+          "dark-knight:awakening",
+          "maegu:succession",
+          "maegu:awakening",
+          "dosa:succession",
+          "dosa:awakening",
+          "guardian:succession",
+          "guardian:awakening",
+          "corsair:succession",
+          "corsair:awakening",
+          "drakania:succession",
+          "drakania:awakening",
+          "woosa:succession",
+          "woosa:awakening",
+          "archer:ascension",
+          "deadeye:ascension",
+          "shai:talent",
+          "scholar:ascension",
+          "wukong:ascension",
+          "seraph:ascension",
+          "agent:succession"
+        ],
+        "title": "Spec"
+      },
+      "StateDamage": {
+        "properties": {
+          "hit": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Hit"
+          },
+          "miss": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Miss"
+          },
+          "critical_hit": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Critical Hit"
+          },
+          "critical_miss": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Critical Miss"
+          },
+          "expected": {
+            "type": "number",
+            "title": "Expected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hit",
+          "miss",
+          "critical_hit",
+          "critical_miss",
+          "expected"
+        ],
+        "title": "StateDamage"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

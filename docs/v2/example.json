@@ -1,0 +1,30 @@
+{
+  "attacker": {
+    "spec": "warrior:awakening",
+    "main_ap": 330,
+    "awakening_ap": 330,
+    "gray_main_ap": 1050,
+    "gray_awakening_ap": 1050,
+    "accuracy": 1150,
+    "crit_pct": 70,
+    "extra_crit_pct": 20,
+    "extra_back_pct": 10,
+    "extra_down_pct": 5,
+    "extra_air_pct": 0
+  },
+  "defender": {
+    "spec": "striker:awakening",
+    "dr": 650,
+    "evasion": 1400,
+    "dr_pct": 30
+  },
+  "mode": "awakening",
+  "skill_crit_pct": 0,
+  "rows": [
+    {
+      "damage_pct": 1800,
+      "hits": 4,
+      "pvp_pct": 40
+    }
+  ]
+}

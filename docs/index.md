@@ -34,3 +34,5 @@ Expected result is **89.11**. Pass four finite numbers. Convert form input strin
 For offline use, save the module in your source directory and import it locally. The hosted module follows the repository's main branch.
 
 [Python source and FastAPI application](https://github.com/edcampbe/mmo-damage-api)
+
+[Unrestricted PvP v2 documentation and example](./v2/)
