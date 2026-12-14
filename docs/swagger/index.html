@@ -6,16 +6,21 @@
 <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
 <script type="module">
 import {calculateDamage} from "../v1/damage.js";
-const example={attack_power:300,accuracy:400,target_dp:200,target_evasion:400};
-const schema={type:"object",required:Object.keys(example),properties:Object.fromEntries(Object.entries(example).map(([key,value])=>[key,{type:"number",example:value}]))};
-const json=s=>({"application/json":{schema:s}});
-const spec={openapi:"3.0.3",info:{title:"MMO Damage API",version:"0.1.0",description:"Interactive browser demo · BDO v1. Try it out runs locally. GitHub Pages does not accept POST requests. Generated curl commands target your local FastAPI server."},
-servers:[{url:"http://127.0.0.1:8000"}],paths:{"/api/v1/damage":{post:{summary:"Calculate damage",requestBody:{required:true,content:json(schema)},responses:{200:{description:"Calculated damage",content:json({type:"object",properties:{final_damage:{type:"number",example:89.11}}})},422:{description:"Invalid stats"}}}}}};
+import {calculatePvp} from "../v2/pvp.js";
+const load = async path => (await fetch("../v2/" + path)).json();
+const [spec, sample] = await Promise.all([load("openapi.json"), load("example.json")]);
+spec.info.description="Browser demo. Try it out runs locally. Generated curl commands require a local FastAPI server.";
+spec.servers=[{url:"http://127.0.0.1:8000"}];
+spec.paths["/api/v2/pvp"].post.requestBody.content["application/json"].example=sample;
+spec.paths["/api/v1/damage"].post.requestBody.content["application/json"].example={
+  attack_power:300, accuracy:400, target_dp:200, target_evasion:400
+};
 SwaggerUIBundle({dom_id:"#swagger-ui",spec,validatorUrl:null,requestInterceptor(request) {
   request.userFetch = async (url, req) => {
     try {
       const stats = JSON.parse(req.body);
-      return Response.json(calculateDamage(stats));
+      const compute = url.endsWith('/api/v2/pvp') ? calculatePvp : calculateDamage;
+      return Response.json(compute(stats));
     } catch (error) {
       return Response.json({detail:error.message}, {status:422});
     }

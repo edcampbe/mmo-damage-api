@@ -27,3 +27,7 @@ Base damage is attack minus defense, floored at zero. Hit chance is 67% plus one
 Run `python -m pytest` and `node tests/browser.mjs` (Node 22.18+).
 Keep app/domain/rulesets/bdo_v1 and docs/v1/damage.js aligned using tests/cases.json.
 GitHub Pages serves static files from docs. Its Swagger demo computes locally, while FastAPI handles real HTTP requests.
+
+## PvP v2
+
+See [unrestricted PvP](docs/v2/index.md). Run `python -m tests.parity` and `node tests/pvp.mjs` alongside the v1 checks. Keep docs/v2/openapi.json in sync with app.openapi().
