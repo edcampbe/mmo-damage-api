@@ -21,7 +21,7 @@ def test_damage(url, ap, accuracy, dp, evasion, expected):
 
 
 def test_schema():
-    assert set(app.openapi()["paths"]) == {"/api/v1/damage", "/api/v2/pvp"}
+    assert set(app.openapi()["paths"]) == {"/api/v1/damage", "/api/v2/pvp", "/api/v2/pvp/combo"}
 
 
 @pytest.mark.parametrize("value", [None, "NaN", True, "300"])

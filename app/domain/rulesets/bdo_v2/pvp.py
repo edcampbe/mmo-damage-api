@@ -10,7 +10,7 @@ SPREAD = {
 }
 
 
-def calculate(request):
+def calculate(request, *, ap_cap=None):
     a, d = request.attacker, request.defender
     delta = (a.awakening_ap - a.main_ap) * 0.3
     power = {
@@ -19,6 +19,8 @@ def calculate(request):
         "awakening": a.gray_awakening_ap - delta,
         "ascension": 0.7 * a.gray_awakening_ap + 0.3 * a.gray_main_ap,
     }[request.mode] - 2
+    if ap_cap is not None:
+        power = min(power, ap_cap - 2)
     low, high = SPREAD[request.mode]
     ap = [max(0, power + offset) for offset in (low, 0, high)]
     hit = min(1, max(0.1, 0.67 + (a.accuracy - d.evasion) * 0.0025))
