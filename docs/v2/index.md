@@ -23,3 +23,7 @@ Effective AP is [low, nominal, high]. Each state reports [low, high] for hits, m
 ## Source and limits
 
 Independent implementation of the unrestricted model observed on [BDOComboHub](https://bdocombohub.su/en/pvp-calculator) on 2026-12-14, [calculator math revision DwhSMogQ](https://bdocombohub.su/_astro/pvp-analysis.DwhSMogQ.js). This community estimate is not official game data. Node and conquest caps, HP and time-to-kill are outside this version. The existing v1 calculator uses different assumptions.
+
+## Combos
+
+[War caps, gear, crystals and HP tracking](./combos.html) are available through POST `/api/v2/pvp/combo`.

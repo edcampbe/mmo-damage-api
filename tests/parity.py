@@ -9,7 +9,9 @@ from app.domain.rulesets.bdo_v2.pvp import SPECS, calculate
 
 
 def compare(left, right):
-    if isinstance(left, dict):
+    if isinstance(left, (str, type(None))):
+        assert left == right
+    elif isinstance(left, dict):
         assert left.keys() == right.keys()
         for key in left:
             compare(left[key], right[key])

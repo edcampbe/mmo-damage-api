@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MMO Damage API",
-    "description": "Expected damage using BDO v1 and uncapped v2 PvP rules.",
-    "version": "0.2.0"
+    "description": "Expected damage using BDO v1 and v2 PvP skill and combo rules.",
+    "version": "0.3.0"
   },
   "paths": {
     "/api/v1/damage": {
@@ -69,6 +69,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Estimate"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/pvp/combo": {
+      "post": {
+        "tags": [
+          "PvP"
+        ],
+        "summary": "Combo",
+        "description": "Estimate an ordered combo. Lethal step is one-based and uses expected damage.",
+        "operationId": "combo_api_v2_pvp_combo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Combo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
                 }
               }
             }
@@ -171,6 +213,53 @@
           "accuracy"
         ],
         "title": "Attacker"
+      },
+      "Combo": {
+        "properties": {
+          "attacker": {
+            "$ref": "#/components/schemas/Attacker"
+          },
+          "defender": {
+            "$ref": "#/components/schemas/Target"
+          },
+          "war": {
+            "type": "string",
+            "enum": [
+              "none",
+              "node1",
+              "node2",
+              "conquest1",
+              "conquest2"
+            ],
+            "title": "War",
+            "default": "none"
+          },
+          "modifiers": {
+            "items": {
+              "$ref": "#/components/schemas/Modifier"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Modifiers"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/Skill"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Skills"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attacker",
+          "defender",
+          "skills"
+        ],
+        "title": "Combo"
       },
       "DamageRequest": {
         "properties": {
@@ -359,6 +448,195 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "Modifier": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "gear",
+              "crystal"
+            ],
+            "title": "Source"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "stat": {
+            "type": "string",
+            "enum": [
+              "main_ap",
+              "awakening_ap",
+              "gray_main_ap",
+              "gray_awakening_ap",
+              "accuracy",
+              "crit_pct",
+              "extra_crit_pct",
+              "extra_back_pct",
+              "extra_down_pct",
+              "extra_air_pct",
+              "dr",
+              "dr_pct",
+              "evasion",
+              "hp"
+            ],
+            "title": "Stat"
+          },
+          "amount": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": -1000000.0,
+            "title": "Amount"
+          },
+          "exempt": {
+            "type": "boolean",
+            "title": "Exempt",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "name",
+          "stat",
+          "amount"
+        ],
+        "title": "Modifier"
+      },
+      "Report": {
+        "properties": {
+          "war": {
+            "type": "string",
+            "title": "War"
+          },
+          "caps": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Caps"
+          },
+          "stats": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Stats"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "expected": {
+            "type": "number",
+            "title": "Expected"
+          },
+          "damage_pct_hp": {
+            "type": "number",
+            "title": "Damage Pct Hp"
+          },
+          "remaining_hp": {
+            "type": "number",
+            "title": "Remaining Hp"
+          },
+          "remaining_pct": {
+            "type": "number",
+            "title": "Remaining Pct"
+          },
+          "overkill": {
+            "type": "number",
+            "title": "Overkill"
+          },
+          "lethal_step": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lethal Step"
+          }
+        },
+        "type": "object",
+        "required": [
+          "war",
+          "caps",
+          "stats",
+          "steps",
+          "expected",
+          "damage_pct_hp",
+          "remaining_hp",
+          "remaining_pct",
+          "overkill",
+          "lethal_step"
+        ],
+        "title": "Report"
+      },
+      "Skill": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "mainhand",
+              "succession",
+              "awakening",
+              "ascension"
+            ],
+            "title": "Mode"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "front",
+              "back",
+              "front_sa",
+              "back_sa",
+              "down",
+              "air"
+            ],
+            "title": "State",
+            "default": "front"
+          },
+          "skill_crit_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Skill Crit Pct",
+            "default": 0
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/SkillRow"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Rows"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "mode",
+          "rows"
+        ],
+        "title": "Skill"
+      },
       "SkillRow": {
         "properties": {
           "damage_pct": {
@@ -524,6 +802,126 @@
           "expected"
         ],
         "title": "StateDamage"
+      },
+      "Step": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "front",
+              "back",
+              "front_sa",
+              "back_sa",
+              "down",
+              "air"
+            ],
+            "title": "State"
+          },
+          "effective_ap": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Effective Ap"
+          },
+          "hit_pct": {
+            "type": "number",
+            "title": "Hit Pct"
+          },
+          "crit_pct": {
+            "type": "number",
+            "title": "Crit Pct"
+          },
+          "expected": {
+            "type": "number",
+            "title": "Expected"
+          },
+          "damage_pct_hp": {
+            "type": "number",
+            "title": "Damage Pct Hp"
+          },
+          "cumulative": {
+            "type": "number",
+            "title": "Cumulative"
+          },
+          "remaining_hp": {
+            "type": "number",
+            "title": "Remaining Hp"
+          },
+          "remaining_pct": {
+            "type": "number",
+            "title": "Remaining Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "state",
+          "effective_ap",
+          "hit_pct",
+          "crit_pct",
+          "expected",
+          "damage_pct_hp",
+          "cumulative",
+          "remaining_hp",
+          "remaining_pct"
+        ],
+        "title": "Step"
+      },
+      "Target": {
+        "properties": {
+          "spec": {
+            "$ref": "#/components/schemas/Spec"
+          },
+          "dr": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Dr"
+          },
+          "evasion": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Evasion"
+          },
+          "dr_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Dr Pct",
+            "default": 0
+          },
+          "hp": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Hp"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "spec",
+          "dr",
+          "evasion",
+          "hp"
+        ],
+        "title": "Target"
       },
       "ValidationError": {
         "properties": {

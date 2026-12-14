@@ -31,3 +31,7 @@ GitHub Pages serves static files from docs. Its Swagger demo computes locally, w
 ## PvP v2
 
 See [unrestricted PvP](docs/v2/index.md). Run `python -m tests.parity` and `node tests/pvp.mjs` alongside the v1 checks. Keep docs/v2/openapi.json in sync with app.openapi().
+
+## War and combo simulator
+
+[Combo request and caps](docs/v2/combos.md) · [Example](docs/v2/combo.json). Run `python -m tests.combo_parity` to check the browser implementation against Python. Update both caps.json and the presets in combo.js when revising war limits.

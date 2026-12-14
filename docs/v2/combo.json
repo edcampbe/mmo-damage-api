@@ -1,0 +1,86 @@
+{
+  "attacker": {
+    "spec": "warrior:succession",
+    "main_ap": 330,
+    "awakening_ap": 340,
+    "gray_main_ap": 700,
+    "gray_awakening_ap": 710,
+    "accuracy": 850,
+    "crit_pct": 30,
+    "extra_crit_pct": 10
+  },
+  "defender": {
+    "spec": "ranger:awakening",
+    "dr": 500,
+    "evasion": 850,
+    "dr_pct": 20,
+    "hp": 12500
+  },
+  "war": "node2",
+  "modifiers": [
+    {
+      "source": "gear",
+      "name": "Weapon upgrade",
+      "stat": "gray_main_ap",
+      "amount": 15
+    },
+    {
+      "source": "crystal",
+      "name": "Critical damage",
+      "stat": "extra_crit_pct",
+      "amount": 10
+    },
+    {
+      "source": "crystal",
+      "name": "HP bonus",
+      "stat": "hp",
+      "amount": 150,
+      "exempt": true
+    }
+  ],
+  "skills": [
+    {
+      "name": "Opener",
+      "mode": "succession",
+      "state": "front_sa",
+      "skill_crit_pct": 10,
+      "rows": [
+        {
+          "damage_pct": 1800,
+          "hits": 4,
+          "pvp_pct": 40
+        }
+      ]
+    },
+    {
+      "name": "Follow-up",
+      "mode": "awakening",
+      "state": "down",
+      "rows": [
+        {
+          "damage_pct": 1800,
+          "hits": 4,
+          "pvp_pct": 40
+        },
+        {
+          "damage_pct": 2400,
+          "hits": 3,
+          "pvp_pct": 55
+        }
+      ]
+    },
+    {
+      "name": "Finisher",
+      "mode": "awakening",
+      "state": "back",
+      "skill_crit_pct": 70,
+      "rows": [
+        {
+          "damage_pct": 1800,
+          "hits": 4,
+          "pvp_pct": 40
+        }
+      ]
+    }
+  ]
+}
