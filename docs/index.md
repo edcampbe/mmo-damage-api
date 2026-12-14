@@ -1,5 +1,7 @@
 # MMO Damage Calculator
 
+[Open Swagger UI](./swagger/) to run the calculator in your browser. Expand **POST**, select **Try it out**, edit the numbers and select **Execute**.
+
 [Download the BDO v1 JavaScript module](./v1/damage.js) or import it from a React project. Calculations run locally in the browser. No API key or server is required.
 
 ## React example
