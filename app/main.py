@@ -1,18 +1,18 @@
 from fastapi import FastAPI
-from app.api.routes import router as api_router
-#from app.observability.logging import configure_logging
-#from app.observability.tracing import configure_tracing
+
+from app.api.routes import router
+
 
 def create_app() -> FastAPI:
-    #onfigure_logging()
-    #configure_tracing(service_name="mmo-damage-api")
-
     app = FastAPI(
         title="MMO Damage API",
         version="0.1.0",
-        description="Damage calculation API with versioned rulesets, caching, and observability.",
+        description="Expected damage using the BDO v1 ruleset.",
     )
-    app.include_router(api_router, prefix="/api")
+    app.include_router(router)
+    # Preserve clients using the original double prefix.
+    app.include_router(router, prefix="/api", include_in_schema=False)
     return app
+
 
 app = create_app()
