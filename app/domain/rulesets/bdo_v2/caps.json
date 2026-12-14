@@ -1,0 +1,38 @@
+{
+  "none": {},
+  "node1": {
+    "ap": 395,
+    "dr": 335,
+    "accuracy": 650,
+    "evasion": 738,
+    "dr_pct": 20,
+    "hp": 6500,
+    "crit_pct": 20,
+    "extra_crit_pct": 20,
+    "extra_back_pct": 20,
+    "extra_down_pct": 20,
+    "extra_air_pct": 20
+  },
+  "node2": {
+    "ap": 680,
+    "dr": 530,
+    "accuracy": 820,
+    "evasion": 908,
+    "dr_pct": 30,
+    "hp": 11000
+  },
+  "conquest1": {
+    "ap": 560,
+    "dr": 410,
+    "accuracy": 680,
+    "evasion": 768,
+    "dr_pct": 20
+  },
+  "conquest2": {
+    "ap": 680,
+    "dr": 480,
+    "accuracy": 820,
+    "evasion": 908,
+    "dr_pct": 30
+  }
+}

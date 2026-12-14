@@ -7,8 +7,10 @@
 <script type="module">
 import {calculateDamage} from "../v1/damage.js";
 import {calculatePvp} from "../v2/pvp.js";
+import {calculateCombo} from '../v2/combo.js';
 const load = async path => (await fetch("../v2/" + path)).json();
-const [spec, sample] = await Promise.all([load("openapi.json"), load("example.json")]);
+const [spec, sample, combo] = await Promise.all([load("openapi.json"), load("example.json"), load("combo.json")]);
+spec.paths["/api/v2/pvp/combo"].post.requestBody.content["application/json"].example=combo;
 spec.info.description="Browser demo. Try it out runs locally. Generated curl commands require a local FastAPI server.";
 spec.servers=[{url:"http://127.0.0.1:8000"}];
 spec.paths["/api/v2/pvp"].post.requestBody.content["application/json"].example=sample;
@@ -19,7 +21,7 @@ SwaggerUIBundle({dom_id:"#swagger-ui",spec,validatorUrl:null,requestInterceptor(
   request.userFetch = async (url, req) => {
     try {
       const stats = JSON.parse(req.body);
-      const compute = url.endsWith('/api/v2/pvp') ? calculatePvp : calculateDamage;
+      const compute = url.endsWith("/api/v2/pvp/combo") ? calculateCombo : url.endsWith('/api/v2/pvp') ? calculatePvp : calculateDamage;
       return Response.json(compute(stats));
     } catch (error) {
       return Response.json({detail:error.message}, {status:422});

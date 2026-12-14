@@ -1,7 +1,9 @@
 // Generated class data from app/domain/rulesets/bdo_v2/classes.json.
 const specs = {"warrior:succession":["vanguard",15],"warrior:awakening":["skirmisher",20],"ranger:succession":["pulverizer",10],"ranger:awakening":["skirmisher",10],"sorceress:succession":["pulverizer",10],"sorceress:awakening":["skirmisher",10],"tamer:succession":["pulverizer",10],"tamer:awakening":["skirmisher",10],"wizard:succession":["pulverizer",10],"wizard:awakening":["skirmisher",10],"lahn:succession":["pulverizer",10],"lahn:awakening":["skirmisher",10],"hashashin:succession":["pulverizer",10],"hashashin:awakening":["skirmisher",10],"sage:succession":["pulverizer",10],"sage:awakening":["skirmisher",10],"berserker:succession":["vanguard",15],"berserker:awakening":["skirmisher",10],"nova:succession":["vanguard",15],"nova:awakening":["skirmisher",10],"musa:succession":["pulverizer",10],"musa:awakening":["skirmisher",15],"maehwa:succession":["pulverizer",10],"maehwa:awakening":["skirmisher",15],"ninja:succession":["pulverizer",10],"ninja:awakening":["skirmisher",15],"kunoichi:succession":["pulverizer",10],"kunoichi:awakening":["skirmisher",15],"valkyrie:succession":["vanguard",20],"valkyrie:awakening":["vanguard",15],"witch:succession":["pulverizer",10],"witch:awakening":["skirmisher",20],"mystic:succession":["skirmisher",25],"mystic:awakening":["vanguard",25],"striker:succession":["vanguard",25],"striker:awakening":["skirmisher",25],"dark-knight:succession":["skirmisher",10],"dark-knight:awakening":["pulverizer",10],"maegu:succession":["skirmisher",10],"maegu:awakening":["pulverizer",10],"dosa:succession":["skirmisher",10],"dosa:awakening":["pulverizer",10],"guardian:succession":["vanguard",15],"guardian:awakening":["vanguard",20],"corsair:succession":["vanguard",20],"corsair:awakening":["pulverizer",10],"drakania:succession":["vanguard",10],"drakania:awakening":["skirmisher",10],"woosa:succession":["skirmisher",10],"woosa:awakening":["pulverizer",15],"archer:ascension":["pulverizer",10],"deadeye:ascension":["pulverizer",10],"shai:talent":["vanguard",20],"scholar:ascension":["vanguard",20],"wukong:ascension":["skirmisher",15],"seraph:ascension":["skirmisher",20],"agent:succession":["skirmisher",10]};
 
-export function calculatePvp(request) {
+export function calculatePvp(request) { return calculateCapped(request, Infinity); }
+
+export function calculateCapped(request, apCap=Infinity) {
   function fields(input, required, optional = []) {
     if (!input || typeof input !== "object" || Array.isArray(input) ||
         required.some(k => !Object.hasOwn(input,k)) ||
@@ -40,7 +42,7 @@ export function calculatePvp(request) {
   };
   if (typeof mode!=="string" || !Object.hasOwn(modes,mode)) throw new TypeError("Invalid mode");
   const [power,min,max]=modes[mode];
-  const effective_ap=[min,0,max].map(offset=>Math.max(0,power-2+offset));
+  const effective_ap=[min,0,max].map(offset=>Math.max(0,Math.min(power,apCap)-2+offset));
   const h=Math.max(0.1,Math.min(1,0.67+(a.accuracy-d.evasion)*0.0025));
   const c=Math.min(1,((a.crit_pct??0)+skill_crit_pct)/100);
   const critical=2+(a.extra_crit_pct??0)/100;
