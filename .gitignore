@@ -50,3 +50,5 @@ Thumbs.db
 # Docker (if/when added)
 # =========================
 docker-data/
+
+.idea/
