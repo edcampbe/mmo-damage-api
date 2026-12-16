@@ -12,16 +12,16 @@ concurrency:
   cancel-in-progress: true
 jobs:
   security:
-    uses: edcampbe/github-pipelines/.github/workflows/security.yml@e6bc4c76792738be6cb4c96340ac2132258debb8
+    uses: edcampbe/github-pipelines/.github/workflows/security.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94
     with:
       resolve-python: true
   python-ci:
-    uses: edcampbe/github-pipelines/.github/workflows/python-ci.yml@e6bc4c76792738be6cb4c96340ac2132258debb8
+    uses: edcampbe/github-pipelines/.github/workflows/python-ci.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94
   codeql-python:
     permissions:
       contents: read
       actions: read
       security-events: write
-    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@e6bc4c76792738be6cb4c96340ac2132258debb8
+    uses: edcampbe/github-pipelines/.github/workflows/codeql.yml@7de9cb8dc2a7235b1dc6e8d11b261462e481fa94
     with:
       language: python
